@@ -6,8 +6,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from scripts.build_sitemap import (
+    IMAGE_NS,
     SITE_BASE_URL,
     SITEMAP_NS,
+    discover_sitemap_data,
     discover_urls,
     render_sitemap,
 )
@@ -50,6 +52,38 @@ class SitemapBuilderTests(unittest.TestCase):
                 SITE_BASE_URL + "about.html",
             ],
         )
+
+    def test_discovers_only_unique_page_specific_images(self) -> None:
+        shared = SITE_BASE_URL + "assets/site-share.svg"
+        article_image = SITE_BASE_URL + "assets/article-cover.svg"
+        external_image = "https://example.com/external.jpg"
+        self.write_page(
+            "index.html",
+            f'<link rel="canonical" href="{SITE_BASE_URL}">'
+            f'<meta property="og:image" content="{shared}">',
+        )
+        self.write_page(
+            "about.html",
+            f'<link rel="canonical" href="{SITE_BASE_URL}about.html">'
+            f'<meta property="og:image" content="{shared}">',
+        )
+        post = SITE_BASE_URL + "posts/example.html"
+        self.write_page(
+            "posts/example.html",
+            f'<link rel="canonical" href="{post}">'
+            '<meta property="og:title" content="Example article">'
+            f'<meta property="og:image" content="{article_image}">'
+            f'<meta property="og:image" content="{external_image}">',
+        )
+        self.write_page(
+            "amp/example.html",
+            f'<link rel="canonical" href="{post}">'
+            f'<meta property="og:image" content="{article_image}">',
+        )
+
+        urls, images_by_url = discover_sitemap_data(self.root)
+        self.assertIn(post, urls)
+        self.assertEqual(images_by_url, {post: [(article_image, "Example article")]})
 
     def test_noindex_pages_are_excluded(self) -> None:
         self.write_page(
@@ -100,7 +134,10 @@ class SitemapBuilderTests(unittest.TestCase):
 
     def test_sitemap_is_valid_xml_and_deterministic(self) -> None:
         urls = [SITE_BASE_URL + "about.html", SITE_BASE_URL]
-        xml_text = render_sitemap(urls)
+        image_url = SITE_BASE_URL + "assets/about.svg"
+        image_title = "About the site"
+        images = {urls[0]: [(image_url, image_title)]}
+        xml_text = render_sitemap(urls, images)
         parsed = ET.fromstring(xml_text)
         locations = [
             node.text
@@ -108,8 +145,22 @@ class SitemapBuilderTests(unittest.TestCase):
                 f"{{{SITEMAP_NS}}}url/{{{SITEMAP_NS}}}loc"
             )
         ]
+        image_locations = [
+            node.text
+            for node in parsed.findall(
+                f"{{{SITEMAP_NS}}}url/{{{IMAGE_NS}}}image/{{{IMAGE_NS}}}loc"
+            )
+        ]
+        image_titles = [
+            node.text
+            for node in parsed.findall(
+                f"{{{SITEMAP_NS}}}url/{{{IMAGE_NS}}}image/{{{IMAGE_NS}}}title"
+            )
+        ]
         self.assertEqual(locations, urls)
-        self.assertEqual(render_sitemap(urls), xml_text)
+        self.assertEqual(image_locations, [image_url])
+        self.assertEqual(image_titles, [image_title])
+        self.assertEqual(render_sitemap(urls, images), xml_text)
 
 
 if __name__ == "__main__":
