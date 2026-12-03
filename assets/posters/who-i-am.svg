@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Kastine Augak — software and ideas</title>
+  <desc id="desc">A typographic identity poster with layered geometric paths and labels for software, education technology and digital media. No portrait is depicted.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f5ec"/><stop offset="1" stop-color="#e5edf4"/></linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#234f79"/><stop offset="1" stop-color="#4b7798"/></linearGradient>
+  </defs>
+  <rect width="900" height="560" rx="30" fill="url(#bg)"/>
+  <path d="M0 0h900v560H0z" fill="none" stroke="#183652" stroke-opacity=".12" stroke-width="2"/>
+  <g fill="none" stroke="url(#stroke)" stroke-width="2" opacity=".62">
+    <path d="M522 73c143 0 258 92 258 206S665 485 522 485 264 393 264 279 379 73 522 73Z"/>
+    <path d="M522 103c122 0 220 79 220 176s-98 176-220 176-220-79-220-176 98-176 220-176Z"/>
+    <path d="M522 133c101 0 182 65 182 146s-81 146-182 146-182-65-182-146 81-146 182-146Z"/>
+    <path d="M522 74v410M264 279h516" opacity=".3"/>
+  </g>
+  <circle cx="522" cy="279" r="83" fill="#14304b"/>
+  <circle cx="522" cy="279" r="70" fill="none" stroke="#d9bb6a" stroke-width="2"/>
+  <text x="522" y="294" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif" font-size="47" font-weight="760" letter-spacing="-4">KA</text>
+  <g fill="#d9bb6a" stroke="#f8f5ec" stroke-width="4">
+    <circle cx="522" cy="73" r="9"/><circle cx="780" cy="279" r="9"/><circle cx="522" cy="485" r="9"/><circle cx="264" cy="279" r="9"/>
+  </g>
+  <text x="70" y="98" fill="#315b7d" font-family="system-ui, sans-serif" font-size="15" font-weight="700" letter-spacing="4">IDENTITY / UGANDA</text>
+  <path d="M70 121h54" stroke="#c7a449" stroke-width="3"/>
+  <text x="70" y="220" fill="#14273a" font-family="system-ui, sans-serif" font-size="53" font-weight="760" letter-spacing="-2">Kastine</text>
+  <text x="70" y="280" fill="#14273a" font-family="system-ui, sans-serif" font-size="53" font-weight="760" letter-spacing="-2">Augak</text>
+  <text x="72" y="320" fill="#516578" font-family="system-ui, sans-serif" font-size="18">Kamulindwa Augustine</text>
+  <g font-family="system-ui, sans-serif" font-size="15" font-weight="650" fill="#244a6a">
+    <text x="575" y="108">SOFTWARE</text>
+    <text x="677" y="297">LEARNING</text>
+    <text x="467" y="465">DIGITAL MEDIA</text>
+    <text x="291" y="297">IDEAS</text>
+  </g>
+  <text x="72" y="433" fill="#14273a" font-family="system-ui, sans-serif" font-size="18" font-weight="650">Technology · Innovation · Digital Media</text>
+  <text x="72" y="470" fill="#516578" font-family="system-ui, sans-serif" font-size="15">A software developer and technology entrepreneur.</text>
+</svg>
