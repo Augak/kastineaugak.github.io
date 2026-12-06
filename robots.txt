@@ -6,3 +6,4 @@ Allow: /
 Disallow: /kastineaugak.github.io/admin/
 
 Sitemap: https://augak.github.io/kastineaugak.github.io/sitemap.xml
+Sitemap: https://augak.github.io/kastineaugak.github.io/sitemap-posts.xml
