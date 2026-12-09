@@ -36,8 +36,8 @@ This website is the primary professional portfolio and publishing hub for Kastin
 
 ## Selected projects and external references
 
-- [SomaGPT](https://somagpt.online/): Education technology platform focused on AI-supported learning and educational resources.
-- [SomaGPT team](https://somagpt.online/team): Public team information.
+- [SomaGPT](https://soma-gpt.netlify.app/): Education technology platform focused on AI-supported learning and educational resources.
+- [SomaGPT team](https://soma-gpt.netlify.app/team): Public team information.
 - [Apex Web Services](https://augak.github.io/kastineaugak.github.io/ventures.html#apex): Web and technology services venture described in the portfolio.
 - [Soma Analytics](https://augak.github.io/kastineaugak.github.io/ventures.html#soma-analytics): School analytics and administration project described in the portfolio.
 - [iVerifyAI](https://iverifyai.vercel.app/): Verification project.
