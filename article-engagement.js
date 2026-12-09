@@ -1,8 +1,8 @@
 /* Article engagement for crawlable static article pages.
    Uses the same public Supabase tables and RPCs as blog-feed.js. */
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm";
-
-(() => {
+const startEngagement = async () => {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm");
+  (() => {
   "use strict";
   const slug = document.body.dataset.articleSlug;
   if (!slug) return;
@@ -238,4 +238,9 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   logEvent("view");
   refreshStats();
   loadComments();
-})();
+  })();
+};
+
+const scheduleEngagement = () => startEngagement().catch(() => {});
+if ("requestIdleCallback" in window) requestIdleCallback(scheduleEngagement, { timeout: 2500 });
+else setTimeout(scheduleEngagement, 1500);
