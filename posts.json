@@ -85,7 +85,7 @@
       "slug": "bob-kamel-ai-agents-need-a-harness-not-just-a-better-model",
       "title": "AI Agents Need a Harness, Not Just a Better Model",
       "date": "2026-11-25",
-      "author": "Bob Kamel",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "As coding and workplace agents gain more autonomy, the advantage is shifting from model choice alone to the context, permissions, tests and boundaries around the agent.",
       "tags": [
@@ -110,13 +110,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Bob Kamel",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "bob-kamel-africas-ai-language-gap-is-a-product-opportunity",
       "title": "Africa’s AI Language Gap Is a Product Opportunity",
       "date": "2026-11-25",
-      "author": "Bob Kamel",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "African-language AI will not advance through translation demos alone. It needs representative data, local evaluation, sustainable products and community trust.",
       "tags": [
@@ -141,13 +144,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Bob Kamel",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "josh-diklan-ai-coding-agents-still-need-software-engineers",
       "title": "AI Coding Agents Still Need Software Engineers",
       "date": "2026-11-25",
-      "author": "Josh Diklan",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "AI can generate code quickly, but architecture, requirements, testing, security and maintenance remain engineering responsibilities.",
       "tags": [
@@ -172,13 +178,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Josh Diklan",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "josh-diklan-offline-first-web-apps-build-for-real-connections",
       "title": "Offline-First Web Apps: Build for the Connection Users Actually Have",
       "date": "2026-11-25",
-      "author": "Josh Diklan",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "Service workers and deliberate caching can make web apps more resilient, but offline support must be designed around data freshness and honest sync states.",
       "tags": [
@@ -203,13 +212,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Josh Diklan",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "slivia-hellens-africas-mobile-internet-gap-is-a-business-design-challenge",
       "title": "Africa’s Mobile Internet Gap Is a Business Design Challenge",
       "date": "2026-11-25",
-      "author": "Slivia Hellens",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "The next wave of digital growth depends not only on network coverage but on affordable devices, relevant services, skills and trust.",
       "tags": [
@@ -234,13 +246,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Slivia Hellens",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "slivia-hellens-from-ai-prototype-to-paying-customer",
       "title": "From AI Prototype to Paying Customer: What African Founders Must Prove",
       "date": "2026-11-25",
-      "author": "Slivia Hellens",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "A strong AI demo is not yet a business. Founders need evidence of a painful problem, repeat use, measurable outcomes and a sustainable delivery model.",
       "tags": [
@@ -265,13 +280,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Slivia Hellens",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "johnson-martinez-uganda-data-protection-reporting-deadline-what-to-check",
       "title": "Uganda’s Data Protection Reporting Deadline: What Organisations Should Check Now",
       "date": "2026-11-25",
-      "author": "Johnson Martinez",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "Uganda’s PDPO reminded registered organisations to submit annual compliance reports by 23 November 2026. Here are practical next steps for organisations reviewing their obligations.",
       "tags": [
@@ -296,13 +314,16 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Johnson Martinez",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     },
     {
       "slug": "johnson-martinez-api-security-begins-with-authorization",
       "title": "API Security Begins with Who Can Access Which Record",
       "date": "2026-11-25",
-      "author": "Johnson Martinez",
+      "author": "Kastine Augak",
       "authorType": "AI editorial persona",
       "excerpt": "Authentication tells an API who is calling. Authorization must still decide which records and actions that caller is allowed to access.",
       "tags": [
@@ -327,7 +348,10 @@
         }
       ],
       "rightsHolder": "Kastine Augak",
-      "license": "All rights reserved. Permission required for republication."
+      "license": "All rights reserved. Permission required for republication.",
+      "originalEditorialPersona": "Johnson Martinez",
+      "aiAssisted": true,
+      "editorialDisclosure": "This article was prepared with AI assistance for the Kastine Augak publication. The previous contributor name was a fictional editorial persona, not a human writer. It is published under the responsibility of Kastine Augak. AI-assisted material may contain errors; consult the linked primary sources for authoritative information."
     }
   ]
 }
