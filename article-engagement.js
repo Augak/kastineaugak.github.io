@@ -241,6 +241,38 @@ const startEngagement = async () => {
   })();
 };
 
-const scheduleEngagement = () => startEngagement().catch(() => {});
-if ("requestIdleCallback" in window) requestIdleCallback(scheduleEngagement, { timeout: 2500 });
-else setTimeout(scheduleEngagement, 1500);
+
+
+/* Load reader-engagement code only when the reader approaches it. The article
+   itself is static HTML and remains readable if JavaScript or the network fails. */
+let engagementTask = null;
+function requestEngagement() {
+  if (engagementTask) return engagementTask;
+  engagementTask = startEngagement().catch(() => {});
+  return engagementTask;
+}
+const engagementTarget = document.querySelector(".article-engagement, #article-discussion, .discussion-section");
+if ("IntersectionObserver" in window && engagementTarget) {
+  const engagementObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      engagementObserver.disconnect();
+      requestEngagement();
+    }
+  }, { rootMargin: "240px 0px", threshold: 0 });
+  engagementObserver.observe(engagementTarget);
+} else {
+  /* Older browsers: wait for reader activity, with a slow-network-safe fallback. */
+  let fallbackStarted = false;
+  const startFallback = () => {
+    if (fallbackStarted) return;
+    fallbackStarted = true;
+    window.removeEventListener("scroll", startFallback);
+    window.removeEventListener("touchstart", startFallback);
+    window.removeEventListener("keydown", startFallback);
+    requestEngagement();
+  };
+  window.addEventListener("scroll", startFallback, { once: true, passive: true });
+  window.addEventListener("touchstart", startFallback, { once: true, passive: true });
+  window.addEventListener("keydown", startFallback, { once: true });
+  window.setTimeout(startFallback, 10000);
+}
