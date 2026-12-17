@@ -189,3 +189,18 @@
   else if(main) main.appendChild(section);
   else document.body.appendChild(section);
 })();
+/* Jobora featured listing and promotion. */
+(function(){
+  "use strict";
+  if(!document.querySelector("[data-jobora-ad-loader]")){
+    var s=document.createElement("script");
+    s.src=new URL("jobora-ad.js?v=20261218a",document.currentScript.src).href;
+    s.async=true;s.setAttribute("data-jobora-ad-loader","");document.head.appendChild(s);
+  }
+  if(!/(?:\/index\.html|\/|\/ventures\.html)$/.test(location.pathname)||document.getElementById("jobora-featured")) return;
+  var main=document.querySelector("main");if(!main)return;
+  var card=document.createElement("section");card.id="jobora-featured";card.setAttribute("aria-label","Featured Jobora project");
+  card.style.cssText="max-width:1100px;margin:2rem auto;padding:1.5rem;border:1px solid #d9e2ec;border-radius:16px;background:#fff;color:#17212b";
+  card.innerHTML="<p>Featured project</p><h2>Discover work with Jobora</h2><p>Find jobs from around the world on a global map.</p><a href=\"https://tryjobora.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Explore Jobora</a>";
+  main.appendChild(card);
+})();
