@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PERSON_ID = "https://augak.github.io/kastineaugak.github.io/#person"
+PERSON_ID = "https://augak.github.io/#person"
 
 
 class JsonLdParser(HTMLParser):
@@ -72,6 +72,60 @@ class PersonalSchemaTests(unittest.TestCase):
         pages = [item for item in blocks if item.get("@type") == "CollectionPage"]
         self.assertEqual(len(pages), 1)
         self.assertEqual(pages[0].get("about", {}).get("@id"), PERSON_ID)
+
+    def test_homepage_and_about_canonicalize_to_the_main_site(self) -> None:
+        self.assertIn(
+            '<link rel="canonical" href="https://augak.github.io/">',
+            (ROOT / "index.html").read_text(encoding="utf-8"),
+        )
+        self.assertIn(
+            '<link rel="canonical" href="https://augak.github.io/about.html">',
+            (ROOT / "about.html").read_text(encoding="utf-8"),
+        )
+
+    def test_person_schema_uses_main_identity_and_company_homepage(self) -> None:
+        person = next(
+            item for item in read_json_ld("index.html") if item.get("@type") == "Person"
+        )
+        self.assertEqual(person.get("url"), "https://augak.github.io/")
+        organizations = person.get("worksFor", [])
+        self.assertTrue(organizations)
+        self.assertEqual(organizations[0].get("name"), "SomaGPT")
+        self.assertEqual(organizations[0].get("url"), "https://soma-gpt.netlify.app/")
+        self.assertFalse(any(link.endswith("/team") for link in person["sameAs"]))
+
+    def test_person_identity_id_is_unified_across_profile_pages(self) -> None:
+        for filename in (
+            "index.html", "about.html", "who-i-am.html", "connect.html",
+            "blog.html", "blog/index.html", "contact.html", "media-hub.html",
+            "ventures.html", "work.html",
+        ):
+            with self.subTest(filename=filename):
+                text = (ROOT / filename).read_text(encoding="utf-8")
+                self.assertNotIn("https://augak.github.io/kastineaugak.github.io/#person", text)
+
+    def test_all_kastine_person_entities_use_the_shared_id(self) -> None:
+        def people(value):
+            if isinstance(value, dict):
+                if value.get("@type") == "Person" and value.get("name") == "Kastine Augak":
+                    yield value
+                for child in value.values():
+                    yield from people(child)
+            elif isinstance(value, list):
+                for child in value:
+                    yield from people(child)
+
+        found = 0
+        for path in ROOT.rglob("*.html"):
+            if ".git" in path.parts:
+                continue
+            relative = path.relative_to(ROOT).as_posix()
+            for block in read_json_ld(relative):
+                for person in people(block):
+                    found += 1
+                    with self.subTest(path=relative):
+                        self.assertEqual(person.get("@id"), PERSON_ID)
+        self.assertGreater(found, 0)
 
     def test_all_json_ld_blocks_are_valid_json(self) -> None:
         for filename in ("index.html", "about.html", "ventures.html"):
