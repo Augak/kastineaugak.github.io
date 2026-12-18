@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build and validate the canonical XML sitemap for the GitHub Pages site.
+"""Build and validate the all-pages XML sitemap for the GitHub Pages site.
 
 Only HTML pages with one canonical URL on this site are eligible. Pages marked
 noindex are excluded, and canonical duplicates (including AMP aliases) collapse
-into one URL. No network access or third-party packages are required.
+into one URL. The root sitemap.xml is a sitemap index, so this tool writes
+sitemap-all.xml by default. No network access or third-party packages are required.
 """
 
 from __future__ import annotations
@@ -116,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    output = (args.output or root / "sitemap.xml").resolve()
+    output = (args.output or root / "sitemap-all.xml").resolve()
     if not root.is_dir():
         parser.error(f"site root does not exist: {root}")
 
