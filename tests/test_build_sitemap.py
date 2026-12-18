@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gzip
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -10,6 +11,7 @@ from scripts.build_sitemap import (
     SITEMAP_NS,
     discover_urls,
     render_sitemap,
+    main,
 )
 
 
@@ -84,6 +86,41 @@ class SitemapBuilderTests(unittest.TestCase):
             '<link rel="canonical" href="hidden.html">',
         )
         self.assertEqual(discover_urls(self.root), [])
+
+    def test_default_output_does_not_overwrite_sitemap_index(self) -> None:
+        self.write_page("index.html", '<link rel="canonical" href="./">')
+        index = self.root / "sitemap.xml"
+        index.write_text("<sitemapindex></sitemapindex>\n", encoding="utf-8")
+        self.assertEqual(main(["--root", str(self.root)]), 0)
+        self.assertEqual(index.read_text(encoding="utf-8"), "<sitemapindex></sitemapindex>\n")
+        self.assertTrue((self.root / "sitemap-all.xml").is_file())
+
+    def test_nested_duplicate_home_and_about_are_excluded(self) -> None:
+        site_root = Path(__file__).resolve().parents[1]
+        urls = discover_urls(site_root)
+        self.assertNotIn(SITE_BASE_URL, urls)
+        self.assertNotIn(SITE_BASE_URL + "about.html", urls)
+        self.assertIn(SITE_BASE_URL + "connect.html", urls)
+        self.assertIn(SITE_BASE_URL + "ventures.html", urls)
+
+    def test_generated_sitemap_mirrors_are_canonical_and_consistent(self) -> None:
+        site_root = Path(__file__).resolve().parents[1]
+        expected = discover_urls(site_root)
+        ns = {"s": SITEMAP_NS}
+        xml_bytes = (site_root / "sitemap-all.xml").read_bytes()
+        root = ET.fromstring(xml_bytes)
+        locations = [node.text for node in root.findall("s:url/s:loc", ns)]
+        self.assertEqual(locations, expected)
+        self.assertNotIn(SITE_BASE_URL, locations)
+        self.assertNotIn(SITE_BASE_URL + "about.html", locations)
+        self.assertEqual(gzip.decompress((site_root / "sitemap-all.xml.gz").read_bytes()), xml_bytes)
+        mirror = "".join(url + "\n" for url in expected)
+        for name in ("sitemap-urls.txt", "sitemap.txt", "urllist.txt"):
+            self.assertEqual((site_root / name).read_text(encoding="utf-8"), mirror)
+        index_bytes = (site_root / "sitemap.xml").read_bytes()
+        self.assertEqual(
+            gzip.decompress((site_root / "sitemap.xml.gz").read_bytes()), index_bytes
+        )
 
     def test_base_url_without_trailing_slash_is_normalized(self) -> None:
         self.write_page("index.html", '<link rel="canonical" href="./">')
