@@ -21,6 +21,10 @@
  section.setAttribute("aria-labelledby","ka-achievements-title");
  section.innerHTML="<div class=\"container\"><div class=\"ka-achievements-inner\"><div><p class=\"ka-achievements-eyebrow\">GitHub profile</p><h2 id=\"ka-achievements-title\">Achievements</h2><p class=\"ka-achievements-copy\">See the achievements currently displayed on my GitHub profile.</p></div><a class=\"ka-achievements-link\" href=\"https://github.com/Augak?tab=achievements\" target=\"_blank\" rel=\"noopener noreferrer\">View GitHub achievements</a></div></div>";
  hero.insertAdjacentElement("afterend",section);
+ var milestones=document.createElement("section");
+ milestones.className="ka-achievements";
+ milestones.innerHTML="<div class=\"container\"><h2>Milestones and roles</h2><ul><li><strong>SomaGPT:</strong> Co-founder and CTO, working on education technology.</li><li><strong>Jobora:</strong> Product &amp; Finance Manager on the founding team, building a global job discovery service.</li><li><strong>muzi:</strong> Building a music-learning app.</li><li><strong>Gamzi and Zip Infinite:</strong> Building puzzle and game projects.</li></ul></div>";
+ section.insertAdjacentElement("afterend",milestones);
  var profileLink=main.querySelector(".cta-buttons a[href=\"https://github.com/Augak\"]");
  if(profileLink)profileLink.textContent="View GitHub profile";
 })();
