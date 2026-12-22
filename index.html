@@ -37,6 +37,21 @@ h1{font-size:2.6rem;line-height:1.2;margin-bottom:12px}
 .theme-home .hero-copy{min-width:0}
 @media(max-width:700px){.navbar{padding:16px 18px;flex-wrap:wrap;gap:12px}.navbar nav{display:flex;flex-wrap:wrap;gap:8px}.navbar nav a{margin-left:0}.theme-home .hero-section{padding:48px 0}.theme-home .hero-layout{grid-template-columns:1fr;gap:24px}.theme-home .hero-portrait-wrap{max-width:190px}.theme-home .hero-portrait{max-height:300px}.theme-home .hero-copy{text-align:center}}
 
+
+.identity-map{padding:clamp(48px,7vw,78px) 0;background:#f1f5f9;color:#142033}
+.identity-map h2{margin:0 0 12px;color:#102342;font-size:clamp(1.8rem,4vw,2.35rem);line-height:1.2}
+.identity-map-intro{max-width:760px;margin:0 0 30px;color:#435269;font-size:1rem;line-height:1.65}
+.identity-map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,30px)}
+.identity-map-group{min-width:0;border-top:2px solid #23446d;padding-top:15px}
+.identity-map-group h3{margin:0 0 12px;color:#17345d;font-size:1.2rem;line-height:1.35}
+.identity-map-group ul{margin:0;padding-left:1.2rem}
+.identity-map-group li{margin:0 0 10px;color:#334155;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.identity-map a{color:#064b78;text-decoration:underline;text-underline-offset:.18em}
+.identity-map a:hover{text-decoration-thickness:2px}
+.identity-map a:focus-visible{outline:3px solid #183b5b;outline-offset:3px}
+.identity-map-related{margin:26px 0 0;color:#435269;font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:760px){.identity-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.identity-map-grid{grid-template-columns:1fr}.identity-map{padding:44px 0}}
 </style><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 <link rel="preload" as="style" href="style.css?v=20261106b" crossorigin onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="style.css?v=20261106b"></noscript>
@@ -327,23 +342,31 @@ h1{font-size:2.6rem;line-height:1.2;margin-bottom:12px}
             </div>
         </section>
 
-        <section class="public-references">
-            <div class="container">
-                <h2>Public profiles and project references</h2>
-                <p>Explore the public profiles and project websites connected with this professional portfolio. These links provide additional context; project features and roles should always be checked against the current source.</p>
-                <ul>
-                    <li><a href="https://augak.github.io/" rel="me">Primary portfolio and professional identity</a> — central home for Kastine Augak (Kamulindwa Augustine).</li>
-                    <li><a href="https://github.com/Augak" target="_blank" rel="noopener noreferrer">Kastine Augak on GitHub</a> — public software repositories and development work.</li>
-                    <li><a href="https://www.producthunt.com/@kastineaugak" target="_blank" rel="me noopener noreferrer">Kastine Augak on Product Hunt</a> — Product Hunt profile.</li>
-                    <li><a href="https://soma-gpt.netlify.app/" target="_blank" rel="noopener noreferrer">SomaGPT</a> — education technology platform.</li>
-                    <li><a href="https://soma-gpt.netlify.app/team" target="_blank" rel="noopener noreferrer">SomaGPT team profile</a> — public team information.</li>
-                    <li><a href="https://iverifyai.vercel.app/" target="_blank" rel="noopener noreferrer">iVerifyAI</a> — verification project.</li>
-                    <li><a href="https://airbit.com/kastineaugak" target="_blank" rel="noopener noreferrer">Kastine Augak music profile</a> — creative and music work.</li>
-                    <li><a href="https://linktr.ee/kastineaugak" target="_blank" rel="noopener noreferrer">Kastine Augak social links</a> — additional public channels.</li>
-                </ul>
-                <p>For a fuller background, read the <a href="about.html">professional biography</a>. For project details, visit <a href="ventures.html">Ventures</a>.</p>
-            </div>
-        </section>
+        <section class="identity-map" id="entity-map" aria-labelledby="entity-map-heading">
+<div class="container">
+<h2 id="entity-map-heading">Identity and project map</h2>
+<p class="identity-map-intro">A short directory of public pages and records for Kastine Augak (also known as Kamulindwa Augustine), alongside source pages for his current project roles.</p>
+<div class="identity-map-grid">
+<section class="identity-map-group" aria-labelledby="identity-map-sites"><h3 id="identity-map-sites">Identity and websites</h3><ul>
+<li><a href="https://augak.github.io/#person" rel="me">Kastine Augak person identity</a></li>
+<li><a href="https://augak.github.io/" rel="me">Primary portfolio</a></li>
+<li><a href="https://augak.github.io/kastineaugak.github.io/" rel="me" aria-current="page">Secondary portfolio (this site)</a></li>
+<li><a href="https://kastineaugak.neocities.org/" target="_blank" rel="me noopener noreferrer">Kastine Augak on Neocities</a></li>
+<li><a href="https://sites.google.com/view/kastine-augak/home" target="_blank" rel="me noopener noreferrer">Kastine Augak on Google Sites</a></li>
+</ul></section>
+<section class="identity-map-group" aria-labelledby="identity-map-records"><h3 id="identity-map-records">Public identity records</h3><ul>
+<li><a href="https://www.wikidata.org/wiki/Q142777720" target="_blank" rel="me noopener noreferrer">Wikidata: Kastine Augak (Q142777720)</a></li>
+<li><a href="https://orcid.org/0009-0000-5493-6953" target="_blank" rel="me noopener noreferrer">ORCID: Kamulindwa Augustine (0009-0000-5493-6953)</a></li>
+<li><a href="https://github.com/Augak" target="_blank" rel="me noopener noreferrer">GitHub: Augak</a></li>
+<li><a href="https://www.producthunt.com/@kastineaugak" target="_blank" rel="me noopener noreferrer">Product Hunt: @kastineaugak</a></li>
+</ul></section>
+<section class="identity-map-group" aria-labelledby="identity-map-roles"><h3 id="identity-map-roles">Project roles</h3><ul>
+<li><a href="https://soma-gpt.netlify.app/team" target="_blank" rel="noopener noreferrer">SomaGPT: Co-founder and CTO</a></li>
+<li><a href="https://tryjobora.com/" target="_blank" rel="noopener noreferrer">Jobora: Product and Finance Manager</a></li>
+</ul></section>
+</div>
+<p class="identity-map-related">Other public work: <a href="https://iverifyai.vercel.app/" target="_blank" rel="noopener noreferrer">iVerifyAI</a>, <a href="https://airbit.com/kastineaugak" target="_blank" rel="noopener noreferrer">music profile</a>, and <a href="https://linktr.ee/kastineaugak" target="_blank" rel="noopener noreferrer">social links</a>. Read the <a href="about.html">professional biography</a> or visit <a href="ventures.html">Ventures</a> for more context.</p>
+</div></section>
     <section id="jobora-featured" aria-label="Featured Jobora project" style="max-width:1100px;margin:2rem auto;padding:1.5rem;border:1px solid #d9e2ec;border-radius:16px"><p>Featured project</p><h2>Jobora: discover work around the world</h2><p>Jobora makes geography part of the search. Explore job listings on a global map, search by city, country or company, and discover remote, hybrid and on-site roles. Listings show the company and location, plus salary where the employer publishes it.</p><p>On the founding team, Kastine serves as Product &amp; Finance Manager.</p><a href="https://tryjobora.com/" target="_blank" rel="noopener noreferrer">Explore Jobora →</a></section>
 </main>
 
