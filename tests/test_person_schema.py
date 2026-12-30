@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PERSON_ID = "https://augak.github.io/kastineaugak.github.io/#person"
+PERSON_ID = "https://augak.github.io/#person"
 
 
 class JsonLdParser(HTMLParser):

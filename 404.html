@@ -6,6 +6,17 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      const match = location.pathname.match(/^\/([^/]+)(?=\/|$)/);
+      if (!match) return;
+      const segment = match[1];
+      const canonical = 'kastineaugak.github.io';
+      if (segment.toLowerCase() !== canonical || segment === canonical) return;
+      const remainder = location.pathname.slice(segment.length + 1);
+      location.replace('/' + canonical + remainder + location.search + location.hash);
+    })();
+  </script>
   <base href="https://augak.github.io/kastineaugak.github.io/">
   <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#090d16">
