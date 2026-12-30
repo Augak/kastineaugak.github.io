@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = args.root.resolve()
-    output = (args.output or root / "sitemap.xml").resolve()
+    output = (args.output or root / "sitemap-all.xml").resolve()
     if not root.is_dir():
         parser.error(f"site root does not exist: {root}")
 
